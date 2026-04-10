@@ -144,7 +144,7 @@ print(len(truncated))  # 100
 # Handle special characters
 special_text = "Meeting with <script>alert('xss')</script>"
 clean_text = sanitize_text(special_text)
-print(clean_text)  # "Meeting with alert('xss')"
+print(clean_text)  # "Meeting with <script>alert('xss')</script>"
 ```
 
 ## Timezone Functions
@@ -163,8 +163,8 @@ Get timezone offset in minutes.
 **Returns:**
 - `int`: Offset in minutes from UTC
 
-**Raises:**
-- `TimezoneError`: If timezone is invalid
+**Behavior on invalid timezone:**
+- Returns `0` when the timezone is unknown
 
 **Example:**
 ```python
@@ -226,7 +226,7 @@ Get the next business day from the given datetime.
 - `timezone` (str): Timezone to use (default: "UTC")
 
 **Returns:**
-- `datetime`: Next business day at 9 AM
+- `datetime`: Next business day, preserving the original time value
 
 **Example:**
 ```python
@@ -235,12 +235,12 @@ from calendar_link.utils import get_next_business_day
 # Friday to Monday
 friday = datetime(2024, 1, 12, 15, 0)  # Friday 3 PM
 monday = get_next_business_day(friday, "America/New_York")
-print(monday)  # 2024-01-15 09:00:00-05:00 (Monday 9 AM)
+print(monday)  # 2024-01-15 15:00:00 (Monday 3 PM)
 
 # Weekend to Monday
 saturday = datetime(2024, 1, 13, 10, 0)  # Saturday 10 AM
 next_monday = get_next_business_day(saturday, "America/New_York")
-print(next_monday)  # 2024-01-15 09:00:00-05:00 (Monday 9 AM)
+print(next_monday)  # 2024-01-15 10:00:00 (Monday 10 AM)
 ```
 
 ## Duration Functions
@@ -417,16 +417,11 @@ print(f"Event duration: {duration}")  # "1 hour 30 minutes"
 
 ```python
 from calendar_link.utils import get_timezone_offset
-from calendar_link.exceptions import TimezoneError
 
 def validate_timezone(timezone):
-    """Validate timezone and return offset."""
-    try:
-        offset = get_timezone_offset(timezone)
-        return offset
-    except TimezoneError as e:
-        print(f"Invalid timezone '{timezone}': {e}")
-        return None
+    """Validate timezone and return offset or None."""
+    offset = get_timezone_offset(timezone)
+    return None if offset == 0 and timezone != "UTC" else offset
 
 # Usage
 timezones = ["America/New_York", "Invalid/Timezone", "UTC"]

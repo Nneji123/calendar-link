@@ -24,7 +24,7 @@ A Python package for generating calendar links and ICS files for various calenda
 ## Installation
 
 ```bash
-pip install calendar-link
+uv pip install calendar-link
 ```
 
 ## Quick Start

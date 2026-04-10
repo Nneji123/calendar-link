@@ -1,0 +1,13 @@
+# Code Owners
+
+# Global code owners (fallback for everything not covered below)
+* @nneji123
+
+# Core package code
+/src/calendar_link/ @nneji123
+
+# Tests
+/tests/ @nneji123
+
+# Documentation
+/docs/ @nneji123

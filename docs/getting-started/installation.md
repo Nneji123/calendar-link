@@ -2,15 +2,16 @@
 
 ## Requirements
 
-- Python 3.8 or higher
-- pip (Python package installer)
+- Python 3.11 or higher
+- pip (for installing from PyPI)
+- uv (recommended for local development)
 
 ## Installation Methods
 
 ### From PyPI (Recommended)
 
 ```bash
-pip install calendar-link
+uv pip install calendar-link
 ```
 
 ### From Source
@@ -20,8 +21,8 @@ pip install calendar-link
 git clone https://github.com/nneji123/calendar-link.git
 cd calendar-link
 
-# Install in development mode
-pip install -e .
+# Install dependencies
+uv sync
 ```
 
 ### Development Installation
@@ -34,7 +35,7 @@ git clone https://github.com/nneji123/calendar-link.git
 cd calendar-link
 
 # Install with development dependencies
-pip install -e ".[dev]"
+uv sync --extra dev
 ```
 
 ## Dependencies
@@ -69,15 +70,15 @@ venv\Scripts\activate
 source venv/bin/activate
 
 # Install the package
-pip install calendar-link
+uv pip install calendar-link
 ```
 
 ## Troubleshooting
 
 ### Common Issues
 
-1. **Import Error**: Make sure you're using Python 3.8 or higher
-2. **Permission Error**: Use `pip install --user calendar-link` or activate a virtual environment
+1. **Import Error**: Make sure you're using Python 3.11 or higher
+2. **Permission Error**: Use a virtual environment before running `uv pip install calendar-link`
 3. **Dependency Conflicts**: Try installing in a fresh virtual environment
 
 ### Getting Help

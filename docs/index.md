@@ -2,7 +2,7 @@
 
 <div align="center">
 
-![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)
+![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)
 ![License](https://img.shields.io/badge/License-MIT-green.svg)
 ![PyPI](https://img.shields.io/badge/PyPI-v0.1.0-orange.svg)
 ![Codecov](https://img.shields.io/badge/Codecov-90%25-brightgreen.svg)
@@ -69,7 +69,7 @@ print(f"ICS Content:\n{ics_content}")
 ## 🔧 Installation
 
 ```bash
-pip install calendar-link
+uv pip install calendar-link
 ```
 
 ## 📚 Documentation
