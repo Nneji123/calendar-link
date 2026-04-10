@@ -1,9 +1,8 @@
 name: Pypi
 
 on:
-  push:
-    branches:
-      - main
+  release:
+    types: [published]
 
 jobs:
   publish:
@@ -17,20 +16,48 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache-dependency-path: pyproject.toml
+
+      - name: Verify tag matches pyproject version
+        id: version_check
+        run: |
+          TAG="${{ github.event.release.tag_name }}"
+          TAG="${TAG#v}"
+          PROJECT_VERSION=$(python - <<'PY'
+          import tomllib
+          from pathlib import Path
+          data = tomllib.loads(Path('pyproject.toml').read_text(encoding='utf-8'))
+          print(data['project']['version'])
+          PY
+          )
+
+          if [ "$PROJECT_VERSION" = "$TAG" ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+            echo "Tag version matches pyproject version: $PROJECT_VERSION"
+          else
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping publish: tag version ($TAG) does not match pyproject version ($PROJECT_VERSION)"
+          fi
+
+      - name: Install uv
+        if: steps.version_check.outputs.publish == 'true'
+        uses: astral-sh/setup-uv@v4
+        with:
+          version: "latest"
 
       - name: Install build dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install uv
+        if: steps.version_check.outputs.publish == 'true'
+        run: uv sync
 
       - name: Build distribution
-        run: python -m uv build
+        if: steps.version_check.outputs.publish == 'true'
+        run: uv build
 
       - name: Publish to PyPI
-        run: python -m uv publish --token ${{ secrets.PYPI_API_TOKEN }}
+        if: steps.version_check.outputs.publish == 'true'
+        run: uv publish --token ${{ secrets.PYPI_API_TOKEN }}
 
       - name: Dump GitHub context
+        if: steps.version_check.outputs.publish == 'true'
         env:
           GITHUB_CONTEXT: ${{ toJson(github) }}
         run: echo "$GITHUB_CONTEXT"

@@ -198,7 +198,7 @@ from calendar_link.utils import sanitize_text
 
 text = "  Meeting with <script>alert('xss')</script>  "
 clean_text = sanitize_text(text)
-print(clean_text)  # "Meeting with alert('xss')"
+print(clean_text)  # "Meeting with <script>alert('xss')</script>"
 ```
 
 ### Duration Calculation
